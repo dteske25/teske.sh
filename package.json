@@ -1,29 +1,43 @@
 {
   "name": "teske.sh",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && tsc --project worker/tsconfig.json && vite build",
+    "build": "pnpm run typecheck && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "typecheck": "tsc && tsc --project worker/tsconfig.json",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "test": "vitest run",
+    "check": "vp check --continue-on-error",
+    "ci:verify": "pnpm check && pnpm build && pnpm test",
+    "ci:deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "ci:preview": "wrangler d1 migrations apply teske-sh-intake-preview --config wrangler.preview-migrations.jsonc --remote && wrangler preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "jose": "^6.2.18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261125.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.1",
+    "miniflare": "5.20261103.0-beta",
     "typescript": "~7.0.2",
     "vite": "^8.3.5",
+    "vite-plus": "1.8.0",
+    "vitest": "5.1.1",
     "wrangler": "^4.157.0"
   },
-  "dependencies": {
-    "jose": "^6.2.18",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
   "engines": {
-    "node": ">=22.12.0"
-  }
+    "node": ">=24.14.1"
+  },
+  "packageManager": "pnpm@10.32.1"
 }

@@ -4,22 +4,24 @@ Teske.sh is a software consulting site with a project inquiry form and a private
 
 ## Local development
 
-Use Node.js 22.12+.
+Use the Node version in `.node-version` and the pnpm version in `package.json`.
 
 ```sh
-npm ci
-npm run build
-npx wrangler d1 migrations apply DB --local
-npx wrangler dev
+pnpm install --frozen-lockfile
+pnpm build
+pnpm exec wrangler d1 migrations apply DB --local
+pnpm exec wrangler dev
 ```
 
-Open the local Worker URL for the full flow. To test the portal, add `LOCAL_ADMIN_PASSWORD` with a local-only password to the ignored `.dev.vars` file. Open `http://localhost:8787/admin` and enter `admin` and that password. Keep this variable in local development only. `npm run dev` serves the frontend through Vite and is suitable for layout work.
+Open the local Worker URL for the full flow. To test the portal, add `LOCAL_ADMIN_PASSWORD` with a local-only password to the ignored `.dev.vars` file. Open `http://localhost:8787/admin` and enter `admin` and that password. Keep this variable in local development only. `pnpm dev` serves the frontend through Vite and is suitable for layout work.
+
+Before opening a PR, run `pnpm ci:verify`. The `pnpm check` step combines formatting and linting through Vite+ and the build type-checks the React and Worker projects. Use `pnpm format` to fix formatting. The intake suite uses an in-memory D1 instance and a stub email binding.
 
 ## Production setup
 
-Cloudflare Workers Builds deploys the `teske-sh` Worker from `main`. Prepare the production resources before merging this change.
+Cloudflare Workers Builds deploys the `teske-sh` Worker from `main`. On branches with the starter tooling, Workers Builds runs `pnpm ci:verify` before deployment and `pnpm ci:deploy` for production.
 
-1. The `DB` binding in `wrangler.jsonc` points to the production `teske-sh-intake` database. Before production deploys with schema changes, run `npx wrangler d1 migrations apply DB --remote`. GitHub checks the build and Worker bundle on pull requests.
+1. The `DB` binding in `wrangler.jsonc` points to the production `teske-sh-intake` database. The production deploy command applies pending D1 migrations before deploying the Worker. GitHub Actions checks formatting, linting, types, intake tests, the frontend build, and the Worker bundle.
 2. The Teske.sh consulting admin application in Cloudflare Access protects `teske.sh/admin` and `teske.sh/api/admin`. Sign in as `daric@teske.sh` using the emailed one-time code. The homepage and `/api/inquiries` remain public.
 3. The Worker uses `ACCESS_ISSUER` and `ACCESS_AUDIENCE` in `wrangler.jsonc` to verify signed Access tokens for the portal page and its API. Update them if the Access application is replaced. Keep `LOCAL_ADMIN_PASSWORD` for local development.
 4. After deploy, confirm a signed-out visitor can submit an inquiry and is challenged on `/admin`. Confirm an authorized administrator can see the inquiry and update its project status.
@@ -28,10 +30,10 @@ The Worker uses the existing proxied `teske.sh/*` route. New production inquirie
 
 ## Pull request previews
 
-Cloudflare Workers Builds runs `npx wrangler preview` for non-production branches. The previews bind to `teske-sh-intake-preview`; apply schema changes there before running a Preview. To target that database explicitly, run from the repository root:
+Cloudflare Workers Builds runs `pnpm ci:preview` for non-production branches. Each PR gets a branch-specific URL. Previews share the separate `teske-sh-intake-preview` database and apply its pending migrations before publishing. To apply those migrations manually, run from the repository root:
 
 ```sh
-npx wrangler d1 migrations apply teske-sh-intake-preview --config wrangler.preview-migrations.jsonc --remote
+pnpm exec wrangler d1 migrations apply teske-sh-intake-preview --config wrangler.preview-migrations.jsonc --remote
 ```
 
 Use sample inquiry details in previews. Production sign-in settings are configured separately, so preview deployments leave the admin portal closed unless Preview-specific access is set up.
