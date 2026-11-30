@@ -2,13 +2,8 @@
   "compilerOptions": {
     "target": "es2023",
     "module": "esnext",
-    "lib": [
-      "ES2023",
-      "DOM"
-    ],
-    "types": [
-      "vite/client"
-    ],
+    "lib": ["ES2023", "DOM"],
+    "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
     "moduleResolution": "bundler",
@@ -23,7 +18,5 @@
     "jsx": "react-jsx",
     "strict": true
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

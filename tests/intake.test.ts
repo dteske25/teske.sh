@@ -4,11 +4,13 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import worker from '../worker/index'
 import { projectTypes } from '../src/intake'
 
-const simulator = new Miniflare(convertV4MiniflareOptions({
-  modules: true,
-  script: 'export default { fetch() { return new Response(null) } }',
-  d1Databases: ['DB'],
-}))
+const simulator = new Miniflare(
+  convertV4MiniflareOptions({
+    modules: true,
+    script: 'export default { fetch() { return new Response(null) } }',
+    d1Databases: ['DB'],
+  }),
+)
 
 const send = vi.fn(async () => {})
 const env = {
@@ -22,16 +24,26 @@ const pending: Promise<unknown>[] = []
 const authorization = 'Basic ' + btoa('admin:test-password')
 
 const submit = (body: object) =>
-  worker.fetch(new Request('https://teske.sh/api/inquiries', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', origin: 'https://teske.sh' },
-    body: JSON.stringify(body),
-  }), env as unknown as Parameters<typeof worker.fetch>[1], context as unknown as ExecutionContext)
+  worker.fetch(
+    new Request('https://teske.sh/api/inquiries', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://teske.sh' },
+      body: JSON.stringify(body),
+    }),
+    env as unknown as Parameters<typeof worker.fetch>[1],
+    context as unknown as ExecutionContext,
+  )
 
 beforeAll(async () => {
   const database = await simulator.getD1Database('DB')
-  const migration = await readFile(new URL('../migrations/0001_intake.sql', import.meta.url), 'utf8')
-  const statements = migration.split(';').map((statement) => statement.trim()).filter(Boolean)
+  const migration = await readFile(
+    new URL('../migrations/0001_intake.sql', import.meta.url),
+    'utf8',
+  )
+  const statements = migration
+    .split(';')
+    .map((statement) => statement.trim())
+    .filter(Boolean)
   await database.batch(statements.map((statement) => database.prepare(statement)))
   env.DB = database as unknown as D1Database
 })
@@ -55,14 +67,20 @@ describe('the consulting intake Worker', () => {
     expect((await submit(body)).status).toBe(201)
     expect((await submit(body)).status).toBe(201)
     await Promise.all(pending)
-    const result = await env.DB.prepare('SELECT name, project_type FROM inquiries WHERE id = ?').bind(id).all()
+    const result = await env.DB.prepare('SELECT name, project_type FROM inquiries WHERE id = ?')
+      .bind(id)
+      .all()
     expect(result.results).toEqual([{ name: body.name, project_type: body.projectType }])
     expect(send).toHaveBeenCalledTimes(1)
 
     const adminRequest = new Request('http://localhost/api/admin/inquiries', {
       headers: { authorization },
     })
-    const response = await worker.fetch(adminRequest, env as unknown as Parameters<typeof worker.fetch>[1], context as unknown as ExecutionContext)
+    const response = await worker.fetch(
+      adminRequest,
+      env as unknown as Parameters<typeof worker.fetch>[1],
+      context as unknown as ExecutionContext,
+    )
     expect(response.status).toBe(200)
     const { items } = await response.json()
     expect(items).toEqual([expect.objectContaining({ id, name: body.name, lead_status: 'New' })])

@@ -40,33 +40,71 @@ function IntakeForm() {
     <section className="panel inquiry-panel" aria-labelledby="inquiry-title">
       <h2 id="inquiry-title">Tell me about your project</h2>
       <p className="muted">Share a bit about what you’re looking for.</p>
-      {state === 'sent' ? <p className="success" role="status">Thanks for reaching out. I’ll review your inquiry and follow up by email.</p> : (
+      {state === 'sent' ? (
+        <p className="success" role="status">
+          Thanks for reaching out. I’ll review your inquiry and follow up by email.
+        </p>
+      ) : (
         <form onSubmit={submit}>
           <div className="form-grid">
-            <label>Name<input name="name" autoComplete="name" maxLength={120} required /></label>
-            <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-            <label>Company <span className="muted">(optional)</span><input name="company" autoComplete="organization" maxLength={160} /></label>
-            <label>Project type
+            <label>
+              Name
+              <input name="name" autoComplete="name" maxLength={120} required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autoComplete="email" maxLength={254} required />
+            </label>
+            <label>
+              Company <span className="muted">(optional)</span>
+              <input name="company" autoComplete="organization" maxLength={160} />
+            </label>
+            <label>
+              Project type
               <select name="projectType" defaultValue="" required>
-                <option value="" disabled>Choose a project type</option>
-                {projectTypes.map(option => <option key={option}>{option}</option>)}
+                <option value="" disabled>
+                  Choose a project type
+                </option>
+                {projectTypes.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
               </select>
             </label>
-            <label className="full">What are you trying to accomplish?
-              <textarea name="goal" maxLength={3000} required placeholder="What do you do today, who would use this, and what would you like to change?" />
+            <label className="full">
+              What are you trying to accomplish?
+              <textarea
+                name="goal"
+                maxLength={3000}
+                required
+                placeholder="What do you do today, who would use this, and what would you like to change?"
+              />
             </label>
-            <label className="full">Timing <span className="muted">(optional)</span>
+            <label className="full">
+              Timing <span className="muted">(optional)</span>
               <select name="timing" defaultValue="">
                 <option value="">Select timing</option>
-                {timings.map(option => <option key={option}>{option}</option>)}
+                {timings.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
               </select>
             </label>
             <div className="trap" aria-hidden="true">
-              <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+              <label>
+                Leave this field empty
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </label>
             </div>
           </div>
-          {error && <p className="error" role="alert">{error}</p>}
-          <div className="actions"><button type="submit" disabled={state === 'busy'}>{state === 'busy' ? 'Sending…' : 'Send inquiry'}</button></div>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          <div className="actions">
+            <button type="submit" disabled={state === 'busy'}>
+              {state === 'busy' ? 'Sending…' : 'Send inquiry'}
+            </button>
+          </div>
         </form>
       )}
     </section>
@@ -78,7 +116,9 @@ function App() {
   return (
     <div className="page">
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="Teske.sh home">teske<span>.sh</span></a>
+        <a className="wordmark" href="/" aria-label="Teske.sh home">
+          teske<span>.sh</span>
+        </a>
         {!admin && (
           <nav className="home-nav" aria-label="Main navigation">
             <a href="#services">Services</a>
@@ -86,7 +126,9 @@ function App() {
           </nav>
         )}
       </header>
-      {admin ? <Admin /> : (
+      {admin ? (
+        <Admin />
+      ) : (
         <main className="landing">
           <HomeIntro />
           <section className="home-contact" id="inquiry" aria-label="Start a conversation">
@@ -95,9 +137,16 @@ function App() {
           </section>
         </main>
       )}
-      <footer><span>teske.sh</span><span>Daric Teske</span></footer>
+      <footer>
+        <span>teske.sh</span>
+        <span>Daric Teske</span>
+      </footer>
     </div>
   )
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

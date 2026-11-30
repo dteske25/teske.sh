@@ -13,14 +13,14 @@
   --color-warning: #795214;
   --color-danger: #931d25;
 
-  --font-sans: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --font-sans: 'Inter Variable', Inter, 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, Consolas, monospace;
   --space-unit: 0.25rem;
   --radius-control: 0.5rem;
   --radius-panel: 0.875rem;
 }
 
-:root[data-theme="personal"] {
+:root[data-theme='personal'] {
   color-scheme: dark;
 
   --color-background: #171316;
