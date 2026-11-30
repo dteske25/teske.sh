@@ -21,12 +21,12 @@ Use these defaults for new Daric Teske projects. Follow project-specific decisio
 - Default to Vitest for unit and integration tests in new Vite projects. Use the project's existing test tools where applicable.
 - Use Oxlint for linting and Oxfmt for formatting. Prefer Vite+ for these checks in Vite projects where it fits the existing toolchain. With Vite+, expose `vp check` through a pnpm script. Enable `lint.options.typeAware` and `lint.options.typeCheck` in `vite.config.ts` when it handles TypeScript checks. Keep framework-specific type checks such as `astro check` where needed.
 - For standalone tooling, install Oxlint and Oxfmt as dev dependencies and run `oxlint` and `oxfmt --check` in CI. Commit lint and formatting configuration. When adopting the formatter in an existing repo, keep the initial formatting changes in a separate commit from behavior changes.
-- Expose CI checks as pnpm scripts. Run formatting in check mode, linting, type checking, automated tests, and the build on every PR and on subsequent pushes to it. Vite+ can combine the static checks when it covers every TypeScript project. Configure CI as required before merging to `main` and use the same scripts locally before opening a PR.
+- Expose CI checks as pnpm scripts. Run formatting in check mode, linting, type checking, automated tests, and the build on every PR and on subsequent pushes to it. Vite+ can combine the static checks when it covers every TypeScript project. Use the same scripts locally before opening a PR. Review the CI results before merging to `main`.
 
 ## Delivery
 
 - Set up GitHub Actions for Cloudflare CI/CD. Deploy a Cloudflare preview for each deployable PR, refresh it as new commits land, and publish its unique URL on the PR. Keep preview deployments separate so reviewers can open different PRs at the same time.
-- After required checks pass, deploy production to Cloudflare automatically when changes land on `main`.
+- When changes land on `main`, run CI checks before deploying production to Cloudflare automatically.
 - Apply database migrations to the target environment before deploying code that depends on them. Use preview data or separate resources, and disable or redirect side effects such as scheduled jobs and outbound email in previews.
 - Document local setup, required environment variable names, and how previews, migrations, and production deploys work. Verify the deployed preview and main user flows when access permits.
 - Use `teske.sh` for professional and consulting work, and `dteske.dev` for personal projects unless the project specifies another domain.
@@ -39,4 +39,4 @@ Use these defaults for new Daric Teske projects. Follow project-specific decisio
 ## This project
 
 - Use the professional theme. The shared CSS tokens live in [theme.css](src/theme.css).
-- Cloudflare Workers Builds handles previews and production. GitHub Actions runs the required PR checks.
+- Cloudflare Workers Builds handles previews and production. GitHub Actions runs the PR checks.
