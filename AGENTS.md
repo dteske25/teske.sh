@@ -33,10 +33,10 @@ Use these defaults for new Daric Teske projects. Follow project-specific decisio
 
 ## Interface
 
-- Read [THEMING.md](THEMING.md) before building or changing an interface. Use [theme.css](src/theme.css) for new branded projects. Set `data-theme="professional"` on `<html>` for `teske.sh` (red and light), or `data-theme="personal"` for `dteske.dev` (red and dark). Map the shared tokens into the existing component system as needed. Keep client branding or an established project theme where applicable.
+- Read [THEMING.md](THEMING.md) before building or changing an interface. Use [theme.css](src/theme.css) for new branded projects. Use the shared dark red theme for `teske.sh`, `dteske.dev`, and related branded projects. Map the shared tokens into the existing component system as needed. Keep client branding or an established project theme where applicable.
 - Use concise, plain-language copy. Lead with an outcome on marketing pages and make the next action obvious. Verify mobile layouts, keyboard interaction, and relevant loading, empty, error, and success states.
 
 ## This project
 
-- Use the professional theme. The shared CSS tokens live in [theme.css](src/theme.css).
+- Use the shared dark red theme. The shared CSS tokens live in [theme.css](src/theme.css).
 - Cloudflare Workers Builds handles previews and production. GitHub Actions runs the PR checks.
