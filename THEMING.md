@@ -1,11 +1,11 @@
 # Theming guidelines
 
-Use [theme.css](src/theme.css) for branded `teske.sh` and `dteske.dev` interfaces. Both themes use burgundy for filled actions through `--color-brand` and `--color-on-brand`. The dark theme uses brick red for links, labels, and focus. Use a project's established theme or client brand when one applies.
+Use [theme.css](src/theme.css) for branded `teske.sh` and `dteske.dev` interfaces. Both themes use deep red for filled actions through `--color-brand` and `--color-on-brand`. The dark theme uses bright red for links, labels, and focus. Use a project's established theme or client brand when one applies.
 
 | Theme        | Projects                        | Palette                                 | Document root                      |
 | ------------ | ------------------------------- | --------------------------------------- | ---------------------------------- |
-| Professional | Consulting and `teske.sh`       | Warm white canvas with burgundy accents | `<html data-theme="professional">` |
-| Personal     | Personal tools and `dteske.dev` | Charcoal with burgundy and brick red    | `<html data-theme="personal">`     |
+| Professional | Consulting and `teske.sh`       | Warm white canvas with deep red accents | `<html data-theme="professional">` |
+| Personal     | Personal tools and `dteske.dev` | Charcoal with deep red and bright red   | `<html data-theme="personal">`     |
 
 Set the attribute in the document or layout so the chosen theme applies on first render. The stylesheet defaults to the professional theme when the attribute is omitted.
 

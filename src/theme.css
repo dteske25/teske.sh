@@ -5,7 +5,7 @@
   --color-surface: #ffffff;
   --color-text: #251b1c;
   --color-text-muted: #5e4d4f;
-  --color-brand: #741b2b;
+  --color-brand: #990909;
   --color-on-brand: #ffffff;
   --color-accent: var(--color-brand);
   --color-on-accent: #ffffff;
@@ -29,7 +29,7 @@
   --color-surface: #231d20;
   --color-text: #faf0f1;
   --color-text-muted: #c7b5ba;
-  --color-accent: #d16b54;
+  --color-accent: #ed5146;
   --color-on-accent: #291318;
   --color-border: #49373d;
   --color-control-border: #856b74;
