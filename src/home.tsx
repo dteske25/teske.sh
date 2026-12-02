@@ -26,16 +26,17 @@ export function HomeIntro() {
         <div className="hero-copy">
           <p className="eyebrow">Websites, apps, and business tools</p>
           <h1 id="landing-title">
-            AI gets you started.
+            You built an app with AI.
             <br />
-            <span>I get it ready for business.</span>
+            <span>I’ll help you get it ready for real customers.</span>
           </h1>
           <p className="intro">
-            I’m Daric Teske. I build software you can count on today and easily update as you grow.
+            I’m Daric Teske. I’ll help you figure out what needs work before launch and make your
+            app easier to run and update as you grow.
           </p>
           <div className="hero-actions">
             <a className="home-button" href="#inquiry">
-              Tell me what you need <span aria-hidden="true">↗</span>
+              Tell me what we’re building <span aria-hidden="true">↗</span>
             </a>
             <a className="hero-secondary" href="#services">
               Explore services
