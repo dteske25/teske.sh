@@ -36,7 +36,7 @@ export function HomeIntro() {
           </p>
           <div className="hero-actions">
             <a className="home-button" href="#inquiry">
-              Tell me what you’re building <span aria-hidden="true">↗</span>
+              Tell me what we’re building <span aria-hidden="true">↗</span>
             </a>
             <a className="hero-secondary" href="#services">
               Explore services
